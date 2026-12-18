@@ -4,6 +4,8 @@ Control a Positive Grid Spark 2 amp from a Mac, over Bluetooth, from a web page 
 
 The Spark 2 only really wants to be driven from the phone app, and I wanted to change tones and run the looper from my laptop while practicing, or from a script. This talks to the amp directly over Bluetooth LE and exposes it as a small local web app and a `spark` command.
 
+![The page with a saved preset loaded: seven pedals with their knobs, the preset name and tempo, and the looper below](docs/page.png)
+
 ## How it works
 
 You start the bridge and open the page. It shows the live rig: the seven slots (gate, comp, drive, amp, mod, delay, reverb), each with its effect and knobs. Turn a knob on the page and the amp changes. The same things work from the terminal:
