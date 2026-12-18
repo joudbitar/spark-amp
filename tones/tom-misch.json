@@ -1,0 +1,10 @@
+{
+  "name": "Tom Misch (Tele)",
+  "gate":   {"effect": "bias.noisegate", "on": true, "params": {"Threshold": 0.5, "Decay": 6}},
+  "comp":   {"effect": "BBEOpticalComp", "on": true, "params": {"Volume": 5, "Comp": 5.5, "Pad": "off"}},
+  "drive":  {"effect": "KlonCentaurSilver", "on": true, "params": {"Gain": 2, "Treble": 3, "Output": 5}},
+  "amp":    {"effect": "Deluxe65", "on": true, "params": {"Gain": 4, "Treble": 3.5, "Middle": 6.5, "Bass": 5.5, "Volume": 4.5}},
+  "mod":    {"effect": "ChorusAnalog", "on": true, "params": {"E.Level": 2, "Rate": 2, "Depth": 2.5, "Tone": 3.5}},
+  "delay":  {"effect": "DelayRe201", "on": true, "params": {"Sustain": 2, "Volume": 1.5, "Tone": 3.5, "Short/Long": "short"}},
+  "reverb": {"effect": "bias.reverb", "on": true, "params": {"Level": 3.5, "Damping": 6, "Dwell": 4.5, "Time": 4.5, "Low Cut": 3, "High Cut": 4.5, "Type": "Plate Rich"}}
+}

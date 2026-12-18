@@ -1,0 +1,10 @@
+{
+  "name": "Sharkey AAG",
+  "gate":   {"effect": "bias.noisegate", "on": true, "params": {"Threshold": 0.5, "Decay": 5}},
+  "comp":   {"effect": "BBEOpticalComp", "on": true, "params": {"Volume": 5, "Comp": 4.5, "Pad": "off"}},
+  "drive":  {"effect": "KlonCentaurSilver", "on": true, "params": {"Gain": 3.5, "Treble": 5.5, "Output": 5.5}},
+  "amp":    {"effect": "Twin", "on": true, "params": {"Gain": 4.5, "Treble": 6, "Middle": 5, "Bass": 4, "Volume": 5}},
+  "mod":    {"effect": "ChorusAnalog", "on": true, "params": {"E.Level": 2, "Rate": 2, "Depth": 2.5, "Tone": 5.5}},
+  "delay":  {"effect": "DelayRe201", "on": true, "params": {"Sustain": 2.5, "Volume": 2, "Tone": 5, "Short/Long": "short"}},
+  "reverb": {"effect": "bias.reverb", "on": true, "params": {"Level": 3, "Damping": 4, "Dwell": 4.5, "Time": 5.5, "Low Cut": 3, "High Cut": 6.5, "Type": "Plate Long"}}
+}

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+bridge.log
+dumps/
+looper.json
+web/index.v1.html
+web/index.v2.html

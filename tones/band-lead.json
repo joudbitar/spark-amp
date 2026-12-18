@@ -1,0 +1,10 @@
+{
+  "name": "Band Lead (Tele)",
+  "gate": {"effect": "bias.noisegate", "on": true, "params": {"Threshold": 0.5, "Decay": 6}},
+  "comp": {"effect": "BBEOpticalComp", "on": true, "params": {"Volume": 5, "Comp": 4, "Pad": "off"}},
+  "drive": {"effect": "DistortionTS9", "on": true, "params": {"Overdrive": 4, "Tone": 5, "Level": 5}},
+  "amp": {"effect": "Plexi", "on": true, "params": {"Gain": 6, "Treble": 4.5, "Middle": 7, "Bass": 4.5, "Volume": 5}},
+  "mod": {"effect": "ChorusAnalog", "on": false, "params": {"E.Level": 2.5, "Rate": 2.5, "Depth": 3, "Tone": 5}},
+  "delay": {"effect": "DelayMono", "on": true, "params": {"E.Level": 2.5, "Feedback": 2.5, "DelayTime": 5, "Mode": "500ms", "BPM": "BPM off"}},
+  "reverb": {"effect": "bias.reverb", "on": true, "params": {"Level": 2.5, "Damping": 4, "Dwell": 4, "Time": 3.5, "Low Cut": 3, "High Cut": 6, "Type": "Plate Short"}}
+}

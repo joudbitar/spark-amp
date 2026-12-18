@@ -1,0 +1,6 @@
+- https://github.com/stangreg/Ignitron (README "FX parameter reference" table, data/*.json) - richest: technical names, params, switches, reverb types
+- https://github.com/paulhamsh/Spark-Parser (MidiControl/MidiControl10.py name lists, AllPresets.py) - confirms names and param counts
+- https://github.com/paulhamsh/SparkMIDI, SparkBox, copych/SparkBoxW, jpascal/BLE_Spark_pedal (preset data)
+- https://www.electrikjam.com/spark-amp-amp-list/ - amp display name to real amp
+- Positive Grid Spark 2 page and reviews (33 amps, 43 effects, same list as Spark 40)
+- jrnelson90/tinderbox: repo not found (404)

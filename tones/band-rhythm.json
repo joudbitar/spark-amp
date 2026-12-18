@@ -1,0 +1,10 @@
+{
+  "name": "Band Rhythm (Tele)",
+  "gate": {"effect": "bias.noisegate", "on": true, "params": {"Threshold": 0.5, "Decay": 6}},
+  "comp": {"effect": "BBEOpticalComp", "on": true, "params": {"Volume": 5, "Comp": 3, "Pad": "off"}},
+  "drive": {"effect": "KlonCentaurSilver", "on": true, "params": {"Gain": 2, "Treble": 4.5, "Output": 5}},
+  "amp": {"effect": "AC Boost", "on": true, "params": {"Gain": 4, "Treble": 4.5, "Middle": 6, "Bass": 5.5, "Volume": 4.5}},
+  "mod": {"effect": "ChorusAnalog", "on": false, "params": {"E.Level": 2.5, "Rate": 2.5, "Depth": 3, "Tone": 5}},
+  "delay": {"effect": "DelayMono", "on": false, "params": {"E.Level": 1.5, "Feedback": 1.5, "DelayTime": 3, "Mode": "200ms", "BPM": "BPM off"}},
+  "reverb": {"effect": "bias.reverb", "on": true, "params": {"Level": 3.5, "Damping": 5, "Dwell": 3, "Time": 3, "Low Cut": 3, "High Cut": 6, "Type": "Room Studio B"}}
+}

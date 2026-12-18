@@ -1,0 +1,10 @@
+{
+  "name": "Crunch Plexi",
+  "gate":   {"effect": "bias.noisegate", "on": true, "params": {"Threshold": 3, "Decay": 5}},
+  "comp":   {"effect": "Compressor", "on": false},
+  "drive":  {"effect": "DistortionTS9", "on": true, "params": {"Overdrive": 2, "Tone": 6, "Level": 7}},
+  "amp":    {"effect": "Plexi", "on": true, "params": {"Gain": 7, "Treble": 6.5, "Middle": 6, "Bass": 4.5, "Volume": 6}},
+  "mod":    {"effect": "GuitarEQ6", "on": false},
+  "delay":  {"effect": "DelayMono", "on": true, "params": {"E.Level": 2.5, "Feedback": 2, "DelayTime": 4}},
+  "reverb": {"on": true, "params": {"Level": 3, "Type": "Plate Short"}}
+}

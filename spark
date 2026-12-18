@@ -1,0 +1,178 @@
+#!/usr/bin/python3
+"""Drive the Spark 2 through the bridge (spark.localhost). No Bluetooth permission needed.
+
+  spark                          show the live rig
+  spark presets                  list the 8 saved presets
+  spark preset 3                 switch to saved preset 3 (1-8)
+  spark save 3 [name]            store the live tone into preset 3 (1-8)
+  spark release / connect        let go of the amp for the phone app / take it back
+  spark set amp gain 7.5         knob on 0-10 (slot word or effect name, param name or index)
+  spark set amp gain +1          nudge a knob
+  spark set reverb type "plate"  pick a discrete choice by name
+  spark on delay | off drive | toggle mod
+  spark swap amp plexi           load another model into a slot (catalog name, fuzzy)
+  spark tone file.json           apply a whole tone (see AGENTS.md for the format)
+  spark tuner [on|off]
+  spark loop                     looper status: phase, layers, tempo, length
+  spark loop rec                 one-button looper: record > finish > overdub > end overdub
+  spark loop play|stop|undo|redo|delete|cancel
+  spark loop bpm 90 | bars 8 | bars free | feel shuffle | click off
+  spark loop level 6 | level off layer level: amp volume while a layer records
+  spark loop save "slow blues" [--preset] | load "slow blues" | setups | forget "slow blues"
+  spark list [slot]              catalog of models, optionally for one slot
+  spark refresh | log | state    re-read the amp, bridge log, raw JSON
+"""
+import json
+import sys
+import time
+import urllib.error
+import urllib.request
+
+BASE = "http://spark.localhost"
+
+
+def call(path, body=None, timeout=60):
+    data = None if body is None else json.dumps(body).encode()
+    req = urllib.request.Request(BASE + path, data=data, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        try:
+            msg = json.loads(e.read())
+        except Exception:
+            msg = {"error": str(e)}
+        sys.exit(f"spark: {msg.get('error', msg)}" + (f"  options: {msg.get('params') or msg.get('matches')}" if msg.get("params") or msg.get("matches") else ""))
+
+
+def state(wait=45):
+    t0 = time.time()
+    while True:
+        try:
+            s = call("/api/state", timeout=10)
+            if s.get("connected") and s.get("live"):
+                return s
+            err = s.get("error")
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+            err = str(e)
+        if time.time() - t0 > wait:
+            sys.exit(f"spark: amp not ready ({err}). Is it on, and is the phone app disconnected?")
+        time.sleep(1.5)
+
+
+def show(s):
+    L = s["live"]
+    print(f"{L['name']}   (slot {s.get('hw_slot')})")
+    for p in L["pedals"]:
+        params = "  ".join(f"{q['name']} {q.get('choice') or q['display']}" for q in p["params"])
+        print(f"  {'●' if p['on'] else '○'} {p['slot']:<7}{p['display']:<22}{params}")
+
+
+def num(v):
+    return v.startswith(("+", "-")) or v.replace(".", "", 1).isdigit()
+
+
+def loop_line(v):
+    c = v["cfg"]
+    length = "free length" if c["free"] else f"{c['bars']} bar{'s' if c['bars'] > 1 else ''} = {v['length_s']:.1f} s"
+    lvl = "off" if v.get("level") is None else v["level"]
+    return (f"{v['phase']}  layers {v['layers']}{' (redo available)' if v['can_redo'] else ''}\n"
+            f"{c['bpm']} BPM  {length}  {c['feel']}  click {'on' if c['click'] else 'off'}  layer level {lvl}")
+
+
+def loop(a):
+    if not a or a[0] in ("status", "show"):
+        state(); return print(loop_line(call("/api/looper")))
+    c = a[0]
+    if c == "setups":
+        for x in call("/api/looper")["setups"]:
+            bars = x["bars"] if x["bars"] == "free" else f"{x['bars']} bars"
+            print(f"{x['name']:<24}{x['bpm']} BPM  {bars}  {x['feel']}  click {'on' if x['click'] else 'off'}"
+                  + (f"  preset {x['preset']}" if x.get("preset") else "") + (f"  level {x['level']}" if x.get("level") is not None else ""))
+        return
+    if c == "save":
+        name = " ".join(w for w in a[1:] if w != "--preset")
+        r = call("/api/looper/setup", {"save": name, "preset": "--preset" in a}); return print("saved", r["setup"]["name"])
+    if c == "forget":
+        call("/api/looper/setup", {"delete": " ".join(a[1:])}); return print("forgot", " ".join(a[1:]))
+    state()
+    if c == "load":
+        r = call("/api/looper/setup", {"load": " ".join(a[1:])}); return print(loop_line(r["looper"]))
+    if c in ("bpm", "bars", "feel"):
+        r = call("/api/looper/config", {c: a[1]}); return print(loop_line(r["looper"]))
+    if c == "click":
+        r = call("/api/looper/config", {"click": a[1] in ("on", "1", "yes")}); return print(loop_line(r["looper"]))
+    if c == "level":
+        v = None if a[1] in ("off", "none", "-") else float(a[1])
+        r = call("/api/looper/level", {"level": v}); return print(loop_line(r["looper"]))
+    r = call("/api/looper", {"cmd": c}); return print(loop_line(r["looper"]))
+
+
+def main(a):
+    if not a or a[0] in ("show", "rig"):
+        return show(state())
+    c = a[0]
+    if c in ("-h", "--help", "help"):
+        return print(__doc__)
+    if c == "state":
+        return print(json.dumps(state(), indent=1))
+    if c == "log":
+        return print("\n".join(call("/api/log")))
+    if c in ("release", "phone"):
+        call("/api/release", {"on": True}); return print("released: the phone app can connect now (spark connect to take it back)")
+    if c in ("connect", "reconnect"):
+        call("/api/release", {"on": False}); state(); return print("connected to the amp again")
+    if c == "presets":
+        s = state()
+        for n, p in sorted(s["presets"].items(), key=lambda x: int(x[0])):
+            amp = p["pedals"][3]["display"] if p and p.get("pedals") else "?"
+            print(f"{'▶' if int(n) == s.get('hw_slot') else ' '} {n}  {p.get('name', '?'):<34}{amp}")
+        return
+    state()
+    if c == "preset":
+        r = call("/api/preset", {"slot": int(a[1])}); return print(f"preset {r['slot']}: {r['name']}")
+    if c == "save":
+        body = {"slot": int(a[1])}
+        if len(a) > 2:
+            body["name"] = " ".join(a[2:])
+        r = call("/api/save", body, timeout=60)
+        return print(f"saved to preset {r['slot']}: {r['name']}" + ("" if r["confirmed"] else "  (NOT confirmed)"))
+    if c == "set":
+        slot, param, val = a[1], a[2], " ".join(a[3:])
+        body = {"slot": slot, "param": param}
+        if val.startswith(("+", "-")) and num(val):
+            body["delta"] = float(val)
+        elif num(val):
+            body["display"] = float(val)
+        else:
+            body["choice"] = val
+        r = call("/api/param", body); return print(f"{r['effect']} {r['param']} = {r['display']}")
+    if c in ("on", "off", "toggle"):
+        body = {"slot": a[1]}
+        if c != "toggle":
+            body["on"] = c == "on"
+        r = call("/api/toggle", body); return print(f"{r['effect']} {'on' if r['on'] else 'off'}")
+    if c == "swap":
+        r = call("/api/swap", {"slot": a[1], "to": " ".join(a[2:])})
+        return print(f"{r['slot']}: {r['effect']}" + ("" if r["confirmed"] else "  (not confirmed)"))
+    if c == "tone":
+        tone = json.load(open(a[1])) if a[1] != "-" else json.load(sys.stdin)
+        r = call("/api/tone", tone, timeout=120)
+        print("\n".join(r["steps"])); return show(state())
+    if c == "tuner":
+        body = {} if len(a) < 2 else {"on": a[1] == "on"}
+        r = call("/api/tuner", body); return print("tuner", "on" if r["on"] else "off")
+    if c == "loop":
+        return loop(a[1:])
+    if c == "refresh":
+        call("/api/refresh", {}, timeout=90); return show(state())
+    if c == "list":
+        cat = call("/api/catalog")["effects"]
+        for k, v in sorted(cat.items(), key=lambda x: (x[1]["slot"], x[1]["display"])):
+            if len(a) < 2 or v["slot"] == a[1]:
+                print(f"{v['slot']:<7}{v['display']:<26}{k:<22}{', '.join(v['params'])}")
+        return
+    sys.exit(__doc__)
+
+
+main(sys.argv[1:])

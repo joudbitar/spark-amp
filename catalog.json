@@ -1,0 +1,1302 @@
+{
+ "slots": [
+  "gate",
+  "comp",
+  "drive",
+  "amp",
+  "mod",
+  "delay",
+  "reverb"
+ ],
+ "effects": {
+  "bias.noisegate": {
+   "display": "Noise Gate",
+   "slot": "gate",
+   "based_on": null,
+   "params": [
+    "Threshold",
+    "Decay"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); presets sometimes carry a 3rd float (0.0), meaning unknown",
+   "note": "Presets seen with 2 or 3 params; send 2."
+  },
+  "LA2AComp": {
+   "display": "LA Comp",
+   "slot": "comp",
+   "based_on": "Teletronix LA-2A",
+   "params": [
+    "Limit/Compress",
+    "Gain",
+    "Peak Reduction"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "discrete": {
+    "0": {
+     "values": [
+      0.0,
+      1.0
+     ],
+     "labels": [
+      "Limit",
+      "Compress"
+     ]
+    }
+   },
+   "note": "param0 is a switch; which end is which is unconfirmed"
+  },
+  "BlueComp": {
+   "display": "Sustain Comp",
+   "slot": "comp",
+   "based_on": "Keeley/Boss-style blue sustainer (unconfirmed)",
+   "params": [
+    "Level",
+    "Tone",
+    "Attack",
+    "Sustain"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "Compressor": {
+   "display": "Red Comp",
+   "slot": "comp",
+   "based_on": "MXR Dyna Comp style (unconfirmed)",
+   "params": [
+    "Output",
+    "Sensitivity"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "BassComp": {
+   "display": "Bass Comp",
+   "slot": "comp",
+   "based_on": null,
+   "params": [
+    "Comp",
+    "Gain"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "BBEOpticalComp": {
+   "display": "Optical Comp",
+   "slot": "comp",
+   "based_on": "BBE Opto Stomp",
+   "params": [
+    "Volume",
+    "Comp",
+    "Pad"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "discrete": {
+    "2": {
+     "values": [
+      0.0,
+      1.0
+     ],
+     "labels": [
+      "off",
+      "on"
+     ]
+    }
+   }
+  },
+  "Booster": {
+   "display": "Booster",
+   "slot": "drive",
+   "based_on": "Clean boost",
+   "params": [
+    "Gain"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "KlonCentaurSilver": {
+   "display": "Clone Drive",
+   "slot": "drive",
+   "based_on": "Klon Centaur (silver)",
+   "params": [
+    "Output",
+    "Treble",
+    "Gain"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "DistortionTS9": {
+   "display": "Tube Drive",
+   "slot": "drive",
+   "based_on": "Ibanez TS9 Tube Screamer",
+   "params": [
+    "Overdrive",
+    "Tone",
+    "Level"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "note": "Some presets carry 4 params; 3 documented"
+  },
+  "Overdrive": {
+   "display": "Over Drive",
+   "slot": "drive",
+   "based_on": "Generic overdrive (Boss OD-style, unconfirmed)",
+   "params": [
+    "Level",
+    "Tone",
+    "Drive"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "Fuzz": {
+   "display": "Fuzz Face",
+   "slot": "drive",
+   "based_on": "Dallas Arbiter Fuzz Face",
+   "params": [
+    "Volume",
+    "Fuzz"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "ProCoRat": {
+   "display": "Black Op",
+   "slot": "drive",
+   "based_on": "ProCo RAT",
+   "params": [
+    "Distortion",
+    "Filter",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "BassBigMuff": {
+   "display": "Bass Muff",
+   "slot": "drive",
+   "based_on": "EHX Bass Big Muff",
+   "params": [
+    "Volume",
+    "Tone",
+    "Sustain"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "GuitarMuff": {
+   "display": "Guitar Muff",
+   "slot": "drive",
+   "based_on": "EHX Big Muff Pi",
+   "params": [
+    "Volume",
+    "Tone",
+    "Sustain"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "MaestroBassmaster": {
+   "display": "Bassmaster",
+   "slot": "drive",
+   "based_on": "Maestro Bass Brassmaster",
+   "params": [
+    "Brass Volume",
+    "Sensitivity",
+    "Bass Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "SABDriver": {
+   "display": "SAB Driver",
+   "slot": "drive",
+   "based_on": "Tech 21 SansAmp Bass Driver DI",
+   "params": [
+    "Volume",
+    "Tone",
+    "Drive",
+    "LP/HP"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron); presets/Parser spell it 'SABdriver' (lowercase d) - use that case on the wire",
+   "discrete": {
+    "3": {
+     "values": [
+      0.0,
+      1.0
+     ],
+     "labels": [
+      "LP",
+      "HP"
+     ]
+    }
+   },
+   "note": "Spelling on wire likely 'SABdriver' (appears in preset JSON and paulhamsh lists)"
+  },
+  "RolandJC120": {
+   "display": "Silver 120",
+   "slot": "amp",
+   "based_on": "Roland JC-120",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "Twin": {
+   "display": "Black Duo",
+   "slot": "amp",
+   "based_on": "Fender Twin Reverb",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "ADClean": {
+   "display": "AD Clean",
+   "slot": "amp",
+   "based_on": "Orange AD30 (clean)",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "94MatchDCV2": {
+   "display": "Match DC",
+   "slot": "amp",
+   "based_on": "Matchless DC30",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "ODS50CN": {
+   "display": "ODS 50",
+   "slot": "amp",
+   "based_on": "Dumble ODS 50 HRM",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "low",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params per README table, not seen in preset data; technical name only from Ignitron README (not in paulhamsh lists)"
+  },
+  "BluesJrTweed": {
+   "display": "Blues Boy",
+   "slot": "amp",
+   "based_on": "Fender Blues Junior",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "low",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params per README table, not seen in preset data; technical name only from Ignitron README"
+  },
+  "Bassman": {
+   "display": "Tweed Bass",
+   "slot": "amp",
+   "based_on": "Fender Bassman",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "AC Boost": {
+   "display": "AC Boost",
+   "slot": "amp",
+   "based_on": "Vox AC30",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "Checkmate": {
+   "display": "Checkmate",
+   "slot": "amp",
+   "based_on": "Teisco Checkmate 20",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "TwoStoneSP50": {
+   "display": "Two Stone SP50",
+   "slot": "amp",
+   "based_on": "Two-Rock Studio Pro 50",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "Deluxe65": {
+   "display": "American Deluxe",
+   "slot": "amp",
+   "based_on": "Fender '57 Custom Deluxe (per electrikjam; technical name suggests '65 Deluxe)",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params per README table, not seen in preset data"
+  },
+  "Plexi": {
+   "display": "Plexiglas",
+   "slot": "amp",
+   "based_on": "Marshall Super Lead 100",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "OverDrivenJM45": {
+   "display": "JM45",
+   "slot": "amp",
+   "based_on": "Marshall JTM45",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "OverDrivenLuxVerb": {
+   "display": "Lux Verb",
+   "slot": "amp",
+   "based_on": "Fender Deluxe Reverb",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "Bogner": {
+   "display": "RB 101",
+   "slot": "amp",
+   "based_on": "Bogner Ecstasy 101",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "OrangeAD30": {
+   "display": "British 30",
+   "slot": "amp",
+   "based_on": "Orange AD30",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "AmericanHighGain": {
+   "display": "American High Gain",
+   "slot": "amp",
+   "based_on": "Mesa Boogie JP-2C",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "SLO100": {
+   "display": "SLO 100",
+   "slot": "amp",
+   "based_on": "Soldano SLO-100",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "YJM100": {
+   "display": "YJM100",
+   "slot": "amp",
+   "based_on": "Marshall YJM100",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "Rectifier": {
+   "display": "Treadplate",
+   "slot": "amp",
+   "based_on": "Mesa Boogie Triple Rectifier",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "EVH": {
+   "display": "Insane",
+   "slot": "amp",
+   "based_on": "EVH 5150 III",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "6505Plus": {
+   "display": "Insane 6508",
+   "slot": "amp",
+   "based_on": "Peavey 6505",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "low",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params per README table, not seen in preset data; technical name only from Ignitron README"
+  },
+  "SwitchAxeLead": {
+   "display": "SwitchAxe",
+   "slot": "amp",
+   "based_on": "H&K Switchblade",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "Invader": {
+   "display": "Rocker V",
+   "slot": "amp",
+   "based_on": "Orange Rockerverb 50",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params per README table, not seen in preset data"
+  },
+  "BE101": {
+   "display": "BE 101",
+   "slot": "amp",
+   "based_on": "Friedman BE-100",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "Acoustic": {
+   "display": "Pure Acoustic",
+   "slot": "amp",
+   "based_on": "Positive Grid original",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "AcousticAmpV2": {
+   "display": "Fishboy",
+   "slot": "amp",
+   "based_on": "Fishman acoustic amp",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "FatAcousticV2": {
+   "display": "Jumbo",
+   "slot": "amp",
+   "based_on": "Positive Grid original",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "FlatAcoustic": {
+   "display": "Flat Acoustic",
+   "slot": "amp",
+   "based_on": "Positive Grid original",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params per README table, not seen in preset data"
+  },
+  "GK800": {
+   "display": "RB-800",
+   "slot": "amp",
+   "based_on": "Gallien-Krueger 800RB",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params confirmed in preset data"
+  },
+  "Sunny3000": {
+   "display": "Sunny 3000",
+   "slot": "amp",
+   "based_on": "Sunn 300T",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params per README table, not seen in preset data"
+  },
+  "W600": {
+   "display": "W600",
+   "slot": "amp",
+   "based_on": "Eden WTP-600",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params per README table, not seen in preset data"
+  },
+  "Hammer500": {
+   "display": "Hammer 500",
+   "slot": "amp",
+   "based_on": "Aguilar Tone Hammer 500",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron); names in paulhamsh Spark-Parser MidiControl10.py; real-gear from electrikjam.com amp list",
+   "note": "5 params per README table, not seen in preset data"
+  },
+  "Tremolo": {
+   "display": "Tremolo",
+   "slot": "mod",
+   "based_on": null,
+   "params": [
+    "Speed",
+    "Depth",
+    "Level"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "ChorusAnalog": {
+   "display": "Chorus",
+   "slot": "mod",
+   "based_on": "Analog chorus (Boss CE-style)",
+   "params": [
+    "E.Level",
+    "Rate",
+    "Depth",
+    "Tone"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "Flanger": {
+   "display": "Flanger",
+   "slot": "mod",
+   "based_on": null,
+   "params": [
+    "Rate",
+    "Mix",
+    "Depth"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "Phaser": {
+   "display": "Phaser",
+   "slot": "mod",
+   "based_on": "MXR Phase 90 style (unconfirmed)",
+   "params": [
+    "Speed",
+    "Intensity"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "note": "Some presets carry 4 params; 2 documented"
+  },
+  "Vibrato01": {
+   "display": "Vibrato",
+   "slot": "mod",
+   "based_on": null,
+   "params": [
+    "Speed",
+    "Depth"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "UniVibe": {
+   "display": "UniVibe",
+   "slot": "mod",
+   "based_on": "Shin-ei Uni-Vibe",
+   "params": [
+    "Speed",
+    "Vibrato/Chorus",
+    "Intensity"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "discrete": {
+    "1": {
+     "values": [
+      0.0,
+      1.0
+     ],
+     "labels": [
+      "Chorus",
+      "Vibrato"
+     ]
+    }
+   },
+   "note": "switch direction unconfirmed"
+  },
+  "Cloner": {
+   "display": "Cloner Chorus",
+   "slot": "mod",
+   "based_on": "Boss CE-2 style chorus",
+   "params": [
+    "Rate",
+    "Depth"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "discrete": {
+    "1": {
+     "values": [
+      0.0,
+      1.0
+     ],
+     "labels": [
+      "low",
+      "high"
+     ]
+    }
+   },
+   "note": "Depth is a switch (0/1)"
+  },
+  "MiniVibe": {
+   "display": "Classic Vibe",
+   "slot": "mod",
+   "based_on": "Fender/Jordan-style mini vibe",
+   "params": [
+    "Speed",
+    "Intensity"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "Tremolator": {
+   "display": "Tremolator",
+   "slot": "mod",
+   "based_on": null,
+   "params": [
+    "Depth",
+    "Speed",
+    "BPM On/Off"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "discrete": {
+    "2": {
+     "values": [
+      0.0,
+      1.0
+     ],
+     "labels": [
+      "BPM off",
+      "BPM on"
+     ]
+    }
+   },
+   "note": "param2 switch 0/1; observed value 1.0 in presets"
+  },
+  "TremoloSquare": {
+   "display": "Tremolo Square",
+   "slot": "mod",
+   "based_on": null,
+   "params": [
+    "Speed",
+    "Depth",
+    "Level"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "note": "in paulhamsh lists + README; not in preset data"
+  },
+  "GuitarEQ6": {
+   "display": "Guitar EQ",
+   "slot": "mod",
+   "based_on": null,
+   "params": [
+    "Level",
+    "100",
+    "200",
+    "400",
+    "800",
+    "1.6k",
+    "3.2k"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "note": "not in preset data"
+  },
+  "BassEQ6": {
+   "display": "Bass EQ",
+   "slot": "mod",
+   "based_on": null,
+   "params": [
+    "Level",
+    "50",
+    "120",
+    "400",
+    "800",
+    "4.5k",
+    "10k"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)"
+  },
+  "DelayMono": {
+   "display": "Digital Delay",
+   "slot": "delay",
+   "based_on": "Boss DD-style digital delay",
+   "params": [
+    "E.Level",
+    "Feedback",
+    "DelayTime",
+    "Mode",
+    "BPM"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "discrete": {
+    "3": {
+     "values": [
+      0.3,
+      0.4,
+      0.6,
+      0.72
+     ],
+     "labels": [
+      "50ms",
+      "200ms",
+      "500ms",
+      "1s"
+     ]
+    },
+    "4": {
+     "values": [
+      0.0,
+      1.0
+     ],
+     "labels": [
+      "BPM off",
+      "BPM on"
+     ]
+    }
+   },
+   "note": "Presets show Mode values like 0.4,0.6; BPM switch observed as 1.0 and 0.0"
+  },
+  "DelayEchoFilt": {
+   "display": "Echo Filt",
+   "slot": "delay",
+   "based_on": "Line 6 Echo Park style (unconfirmed)",
+   "params": [
+    "Delay",
+    "Feedback",
+    "Level",
+    "Tone",
+    "BPM"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "discrete": {
+    "4": {
+     "values": [
+      0.0,
+      1.0
+     ],
+     "labels": [
+      "BPM off",
+      "BPM on"
+     ]
+    }
+   }
+  },
+  "VintageDelay": {
+   "display": "Vintage Delay",
+   "slot": "delay",
+   "based_on": "Maestro/Echoplex-style (unconfirmed)",
+   "params": [
+    "Repeat Rate",
+    "Intensity",
+    "Echo",
+    "BPM"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "discrete": {
+    "3": {
+     "values": [
+      0.0,
+      1.0
+     ],
+     "labels": [
+      "BPM off",
+      "BPM on"
+     ]
+    }
+   }
+  },
+  "DelayReverse": {
+   "display": "Reverse Delay",
+   "slot": "delay",
+   "based_on": null,
+   "params": [
+    "Mix",
+    "Decay",
+    "Filter",
+    "Time",
+    "BPM"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "discrete": {
+    "4": {
+     "values": [
+      0.0,
+      1.0
+     ],
+     "labels": [
+      "BPM off",
+      "BPM on"
+     ]
+    }
+   },
+   "note": "not in preset data"
+  },
+  "DelayMultiHead": {
+   "display": "Multi Head",
+   "slot": "delay",
+   "based_on": "Roland RE-150/Binson Echorec-style (unconfirmed)",
+   "params": [
+    "Repeat Rate",
+    "Intensity",
+    "Echo Volume",
+    "Mode Selector",
+    "BPM"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "discrete": {
+    "3": {
+     "values": [
+      0.0,
+      0.35,
+      0.65,
+      0.95
+     ],
+     "labels": [
+      "Head 1",
+      "Head 2",
+      "Head 3",
+      "Head 4"
+     ]
+    },
+    "4": {
+     "values": [
+      0.0,
+      1.0
+     ],
+     "labels": [
+      "BPM off",
+      "BPM on"
+     ]
+    }
+   }
+  },
+  "DelayRe201": {
+   "display": "Echo Tape",
+   "slot": "delay",
+   "based_on": "Roland RE-201 Space Echo",
+   "params": [
+    "Sustain",
+    "Volume",
+    "Tone",
+    "Short/Long"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "discrete": {
+    "3": {
+     "values": [
+      0.0,
+      1.0
+     ],
+     "labels": [
+      "short",
+      "long"
+     ]
+    }
+   },
+   "note": "Presets carry 5 floats (last is 1.0, likely BPM/unused); README documents 4. Send 5."
+  },
+  "bias.reverb": {
+   "display": "Reverb",
+   "slot": "reverb",
+   "based_on": "Positive Grid BIAS reverb",
+   "params": [
+    "Level",
+    "Damping",
+    "Dwell",
+    "Time",
+    "Low Cut",
+    "High Cut",
+    "Type"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron)",
+   "discrete": {
+    "6": {
+     "values": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+     ],
+     "labels": [
+      "Room Studio A",
+      "Room Studio B",
+      "Chamber",
+      "Hall Natural",
+      "Hall Medium",
+      "Hall Ambient",
+      "Plate Short",
+      "Plate Rich",
+      "Plate Long"
+     ]
+    }
+   },
+   "note": "7 params in 145 presets; some presets carry an 8th float, meaning unknown. Type value steps of 0.1."
+  },
+  "JH.Vox846": {
+   "display": "J.H. Legendary Wah",
+   "slot": "comp",
+   "based_on": "Vox 846 wah",
+   "params": [
+    "Auto Wah Mode",
+    "BPM Mode",
+    "ms (BPM off)",
+    "Bar (BPM on)",
+    "Sensitivity"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron) (Hendrix paid pack); presets",
+   "note": "Hendrix pack, in-app purchase; Spark 2 support unconfirmed",
+   "discrete": {
+    "0": {
+     "values": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+     ],
+     "labels": [
+      "mode1..mode6"
+     ]
+    },
+    "3": {
+     "values": [
+      0.0,
+      0.25,
+      0.5,
+      0.75
+     ],
+     "labels": [
+      "1/8",
+      "1/4",
+      "1/2",
+      "1/1"
+     ]
+    }
+   }
+  },
+  "JH.AxisFuzz": {
+   "display": "J.H. Axle Fuzz",
+   "slot": "drive",
+   "based_on": "Axis Fuzz",
+   "params": [
+    "Volume",
+    "Drive"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron) (Hendrix paid pack); presets",
+   "note": "Hendrix pack, in-app purchase; Spark 2 support unconfirmed"
+  },
+  "JH.SupaFuzz": {
+   "display": "J.H. Super Fuzz",
+   "slot": "drive",
+   "based_on": "Univox Super-Fuzz",
+   "params": [
+    "Volume",
+    "Filter"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron) (Hendrix paid pack); presets",
+   "note": "Hendrix pack, in-app purchase; Spark 2 support unconfirmed"
+  },
+  "JH.Octavia": {
+   "display": "J.H. Octave Fuzz",
+   "slot": "drive",
+   "based_on": "Octavia",
+   "params": [
+    "Level",
+    "Fuzz"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron) (Hendrix paid pack); presets",
+   "note": "Hendrix pack, in-app purchase; Spark 2 support unconfirmed"
+  },
+  "JH.FuzzTone": {
+   "display": "J.H. Fuzz Zone",
+   "slot": "drive",
+   "based_on": "Maestro Fuzz-Tone",
+   "params": [
+    "Volume",
+    "Attack"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron) (Hendrix paid pack); presets",
+   "note": "Hendrix pack, in-app purchase; Spark 2 support unconfirmed"
+  },
+  "JH.VoodooVibeJr": {
+   "display": "J.H. Legendary Vibe",
+   "slot": "mod",
+   "based_on": "Voodoo Vibe Jr",
+   "params": [
+    "Speed",
+    "Sweep",
+    "Intensity",
+    "Mix"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron) (Hendrix paid pack); presets",
+   "note": "Hendrix pack, in-app purchase; Spark 2 support unconfirmed"
+  },
+  "JH.SuperLead100": {
+   "display": "J.H. Super 100",
+   "slot": "amp",
+   "based_on": "Marshall Super Lead 100",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "high",
+   "source": "Ignitron README FX table (stangreg/Ignitron) (Hendrix paid pack); presets",
+   "note": "Hendrix pack, in-app purchase; Spark 2 support unconfirmed"
+  },
+  "JH.JTM45": {
+   "display": "J.H. 45/100",
+   "slot": "amp",
+   "based_on": "Marshall JTM45/100",
+   "params": [
+    "Gain",
+    "Treble",
+    "Middle",
+    "Bass",
+    "Volume"
+   ],
+   "confidence": "medium",
+   "source": "Ignitron README FX table (stangreg/Ignitron) (Hendrix paid pack); presets",
+   "note": "Hendrix pack, in-app purchase; Spark 2 support unconfirmed; param count inferred, seen only as name in presets"
+  }
+ },
+ "unknown_spark2": [
+  "J.H. Bass Master (technical name unknown)",
+  "J.H. D-Show Master (technical name unknown)",
+  "J.H. Sun 100S (technical name unknown)",
+  "Spark 2 'HD' amp remasters: same 33 amps/43 effects as Spark 40 per reviews, no separate names published"
+ ],
+ "notes": [
+  "Spark 2 reportedly shares the Spark 40 model list (33 amps, 43 effects); the HD engine re-voices rather than renames. Unverified on real wire.",
+  "Slot 1 holds compressor OR wah; slot 4 modulation OR EQ.",
+  "Params are floats 0-1 by index; 'switch' params take 0 or 1."
+ ]
+}

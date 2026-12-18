@@ -1,0 +1,10 @@
+{
+  "name": "Isaiah Sharkey - Stay (Paris JammJam 2023)",
+  "gate":   {"effect": "bias.noisegate", "on": true, "params": {"Threshold": 0.5, "Decay": 5}},
+  "comp":   {"effect": "BBEOpticalComp", "on": true, "params": {"Volume": 5.5, "Comp": 4, "Pad": "off"}},
+  "drive":  {"effect": "KlonCentaurSilver", "on": true, "params": {"Gain": 2.5, "Treble": 5, "Output": 6}},
+  "amp":    {"effect": "Twin", "on": true, "params": {"Gain": 3.5, "Treble": 5.5, "Middle": 5, "Bass": 4.5, "Volume": 5.5}},
+  "mod":    {"effect": "ChorusAnalog", "on": true, "params": {"E.Level": 2.5, "Rate": 2.5, "Depth": 3, "Tone": 5.5}},
+  "delay":  {"effect": "DelayMono", "on": true, "params": {"E.Level": 1.5, "Feedback": 2, "DelayTime": 4, "Mode": "500ms", "BPM": "BPM off"}},
+  "reverb": {"effect": "bias.reverb", "on": true, "params": {"Level": 3, "Damping": 4, "Dwell": 4, "Time": 4, "Low Cut": 3, "High Cut": 6.5, "Type": "Hall Medium"}}
+}
